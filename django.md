@@ -37,3 +37,6 @@ urlpattens = [
     ...
     path("<app_name or other path>", include("<app_name>.urls")),
 ]
+
+
+In 2026, Django developers split into two clear camps: the modern "HTML-over-the-wire" stack (HTMX + Alpine.js + Tailwind CSS)
