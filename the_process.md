@@ -40,3 +40,42 @@ with some basic views to just check weather it all work as intented
 #### Tests
 For tests... well think of the data that goes into url and make up some edge
 cases. Test for status codes and data that user must be seeing
+
+### Additional tasks that I discovered along the way
+- [ ] Rating is constrained to 1 - 10. In the models I've added validators, but
+for db level constraintes I need to add constraintes somehow.
+- [ ] Check validation for files being what they supposed to be
+
+### Thoughts
+#### Working with dates and datetimes
+I learned that you you should use
+django.utils.timezone. When you want date(time) field to automatically be set
+to now use ```DateTimeField(auto_now_add=True)```.
+To make date(time) field optional use blank=True(for forms) and null=True
+
+#### How to set up file fields
+In the Book model there are cover_image and file fileds. These are FileFields.
+Well cover_image is ImageField but it is the same as FileField. Though for
+ImageField you need to install Pillow.
+
+I will use default storage that stores files in the system storage.
+1. Set up locations for uploading and accessing files:
+```python
+MEDIA_ROOT = BASE_DIR / "uploads"
+MEDIA_URL = "/uploads"
+```
+In the File(Image)Field set upload_to="some_path/". The result will be that
+file is stored at MEDIA_ROOT/some_path/filename
+ 
+
+## Working with user models
+### Default User model
+I'll start with the default user model. To use it I point my ForeignKey field
+to the settings.AUTH_USER_MODEL.
+
+# 18.12.2026
+- [ ] Create basic working views that capture variable parts of the link
+- [ ] Render all the data as text
+- [ ] Add auth views(login, logout, passwordreset)
+
+
