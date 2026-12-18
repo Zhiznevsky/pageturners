@@ -78,4 +78,18 @@ to the settings.AUTH_USER_MODEL.
 - [ ] Render all the data as text
 - [ ] Add auth views(login, logout, passwordreset)
 
+## MyBookshelfView
+I used django's generic ListView.
+
+For ListView you need to initialize:
+- model
+- context_object_name
+- template_name
+- get_queryset() (super().get_queryset() return all model objects)
+
+I need to pull only books of the logged in user, so I filter the default
+queryset (super().get_queryset()) by user filed:
+```python
+return super().get_queryset().filter(user=self.request.user)
+```
 
