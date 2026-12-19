@@ -74,9 +74,29 @@ I'll start with the default user model. To use it I point my ForeignKey field
 to the settings.AUTH_USER_MODEL.
 
 # 18.12.2026
-- [ ] Create basic working views that capture variable parts of the link
+- [x] Create basic working views that capture variable parts of the link
 - [ ] Render all the data as text
-- [ ] Add auth views(login, logout, passwordreset)
+- [x] Add auth views(login, logout, passwordreset)
+
+--------
+Additional:
+- [ ] add context or something that user who is accessing someone else's book
+or bookshelf cannot edit them.
+- [ ] Include user field to the added book dinamically
+
+#### Tests
+- User's book is reachable
+- Another user's book is unreachable (404)
+- Non-existing book is 404
+- with username your book is unreachable(404)
+- with username that person's book is reachable
+- with username noon existing book is 404
+
+
+After creating almost all the views I came to the concluson that I should follow
+django's conventions in naming:
+Class based views -- <Model><Action>View
+template names -- stick to the defaults of the generic view classes
 
 ## MyBookshelfView
 I used django's generic ListView.
@@ -93,3 +113,58 @@ queryset (super().get_queryset()) by user filed:
 return super().get_queryset().filter(user=self.request.user)
 ```
 
+## UserBookshelfView
+Uses the same view class as MyBookshelfView. How to differentiate between two
+displays based on the presense of the argument in the url?
+check self.kwargs["name_of_the_arg"]. In my case if there is no
+self.kwargs["username"] then I'm accessing my bookshelf, so i get queryset of
+my books. If there is "username" in kwargs then i filter books by that username.
+
+## BookView
+Here I use generic DetailView. I need to initialize:
+- model
+- template_name
+- context_object_name
+- get_object
+
+In get object I use get_object_or_404
+
+## BrowseBookshelves
+Here I need to display users without the one that is accessing this page.
+Filtering is interesting:
+```python
+super().get_queryset().exclude(id=self.request.user.id)
+```
+
+## AddBookView
+Here I use CreateView. It needs:
+- model
+- fields -- they will be displayed in the form
+- template_name
+- 
+
+# 19.12.2026
+All the views are loading. Not all information is shown and not all
+functionallity is working. But that was the goal. The beginning. Now...
+
+I need to study and implement the basic layouot of every page in html. Only then
+I'll be able to style them. I also have tests not ready. Well, there is no 
+functionallity to test yet. I've only implemented working urls.
+
+TO-DO:
+- [ ] Basic html structure for BASE page
+- [ ] Basic html structure on top of BASE page for every other page
+    - [ ] login
+    - [ ] signup
+    - [ ] MyBookshelfView
+    - [ ] MyBook
+    - [ ] BrowseBookshelves
+    - [ ] UserBookshelf
+    - [ ] UserBook
+    - [ ] passwordchange
+    - [ ] password_change_done
+    - [ ] password_reset
+    - [ ] password_reset_done
+    - [ ] reset/done
+    - [ ] add book
+    
