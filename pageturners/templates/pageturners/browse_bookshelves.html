@@ -1,0 +1,7 @@
+<ul>
+    {% for user in users %}
+        <li>{{ user.username }}</li>    
+    {% empty %} 
+        no bookshelves
+    {% endfor %}
+</ul>

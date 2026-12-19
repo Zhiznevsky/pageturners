@@ -1,6 +1,8 @@
 <ul>
   {% for book in books %}
-    <li>{{ book.title }}</li>
+    <li>
+      {{ book.title }}
+    </li>
   {% empty %}
     <li>Записей пока нет.</li>
   {% endfor %}
