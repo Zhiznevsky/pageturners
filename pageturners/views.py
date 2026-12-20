@@ -2,16 +2,19 @@ from django.shortcuts import get_object_or_404, render
 from django.http import HttpResponse, request
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
-from .models import Book, Category
+
+from pageturners.forms import CategoryForm, UserSettingsForm
+from .models import Book, Category, UserSettings
 from django.contrib.auth import get_user_model
-from django.views.generic.edit import CreateView, UpdateView
+from django.views.generic.edit import CreateView, FormMixin, UpdateView
 
 
-class CategoryListView(ListView):
+class CategoryListView(FormMixin, ListView):
     # TO-DO: 'editable' context
     model = Category
     context_object_name = "categories"
     ordering = ["-name"]
+    form_class = CategoryForm
     template_name = "pageturners/bookshelf.html"
 
     def get_queryset(self):
@@ -30,6 +33,18 @@ class CategoryListView(ListView):
         )
 
         return context
+
+    def post(self, request, *args, **kwargs):
+        self.object_list = self.get_queryset()
+
+        form = self.get_form()
+        if form.is_valid():
+            return self.form_valid(form)
+        return self.form_invalid(form)
+
+    def form_valid(self, form):
+        form.save()
+        return super().form_valid(form)
 
 
 class BookDetailView(DetailView):
@@ -80,10 +95,14 @@ class UserListView(ListView):
         )
 
 
-# class UserSettingsUpdateView(UpdateView):
-#     model = UserSettings
-#     template_name = "pageturners/settings/html"
-#     context_object_name = "settings"
-#
-#     def get_object(self, queryset=None):
-#         return self.model.objects.get(user=self.request.user)
+class UserSettingsUpdateView(UpdateView):
+    model = UserSettings
+    template_name = "pageturners/settings.html"
+    context_object_name = "settings"
+    form_class = UserSettingsForm
+
+    def get_object(self, queryset=None):
+        return self.model.objects.get(user=self.request.user)
+
+    def get_success_url(self):
+        return self.request.path
