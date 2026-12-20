@@ -3,12 +3,12 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path("", views.BookListView.as_view(), name="MyBookshelf"),
+    path("", views.CategoryListView.as_view(), name="MyBookshelf"),
     path("<int:pk>/", views.BookDetailView.as_view(), name="MyBook"),
     path("bookshelves/", views.UserListView.as_view(), name="BrowseBookshelves"),
     path(
         "bookshelves/<str:username>/",
-        views.BookListView.as_view(),
+        views.CategoryListView.as_view(),
         name="UserBookshelf",
     ),
     path(

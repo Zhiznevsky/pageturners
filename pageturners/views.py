@@ -2,27 +2,34 @@ from django.shortcuts import get_object_or_404, render
 from django.http import HttpResponse, request
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
-from .models import Book
+from .models import Book, Category
 from django.contrib.auth import get_user_model
 from django.views.generic.edit import CreateView, UpdateView
 
 
-class BookListView(ListView):
+class CategoryListView(ListView):
     # TO-DO: 'editable' context
-    model = Book
-    context_object_name = "books"
-    ordering = ["-date_added"]
+    model = Category
+    context_object_name = "categories"
+    ordering = ["-name"]
     template_name = "pageturners/bookshelf.html"
 
     def get_queryset(self):
         queryset = super().get_queryset()
-        username = self.kwargs.get("username")
-        if username:
-            queryset = queryset.filter(user__username=username)
-        else:
-            queryset = queryset.filter(user=self.request.user)
+        self.bookshelf_owner_username = self.kwargs.get(
+            "username", self.request.user.username
+        )
+        queryset = queryset.filter(user__username=self.bookshelf_owner_username)
 
         return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["can_edit"] = (
+            self.bookshelf_owner_username == self.request.user.username
+        )
+
+        return context
 
 
 class BookDetailView(DetailView):
