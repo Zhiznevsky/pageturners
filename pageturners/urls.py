@@ -16,6 +16,6 @@ urlpatterns = [
         views.BookDetailView.as_view(),
         name="UserBook",
     ),
-    # path("settings/", views.UserSettingsUpdateView.as_view(), name="Settings"),
+    path("settings/", views.UserSettingsUpdateView.as_view(), name="Settings"),
     path("add_book/<str:method>/", views.BookCreateView.as_view(), name="AddBook"),
 ]
