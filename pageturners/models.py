@@ -42,5 +42,15 @@ class Category(models.Model):
         on_delete=models.CASCADE,
         related_name="category",
         related_query_name="categories",
-        unique=True,
     )
+
+
+class UserSettings(models.Model):
+    class Theme(models.TextChoices):
+        LIGHT = "LI", "Light"
+        DARK = "DA", "Dark"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="settings"
+    )
+    theme = models.CharField(max_length=2, choices=Theme.choices, default=Theme.LIGHT)
