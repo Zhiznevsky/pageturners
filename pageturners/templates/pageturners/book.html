@@ -1,1 +1,39 @@
-{{ book.title }}
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }}{% endblock title %}
+
+{% block content %}
+<article class="book-card">
+    <div class="book-details">
+    <h4 class="book-title">{{ book.title }}</h4>
+    <p class="book-author">{{ book.author }}</p>
+    {% if book.date_published %}
+        <p class="book-date-published">published: {{ book.date_published }}</p>
+    {% endif %}
+    <p class="book-description">{{ book.description }}</p>
+    {% if book.file %}
+        <a class="book-file" href="{{ book.file.url }}" download>file</a>
+    {% else %}
+        <p class="no-file">No file</p>
+    {% endif %}
+    {% if book.cover_image %}
+    <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+    {% else %}
+    <div class="no-cover">No cover</div>
+    {% endif %}
+    <p class="book-date-added">added: {{ book.date_added }}</p>
+    {% if book.date_started %}
+    <p class="book-date-started"> started: {{ book.date_started }} </p>
+    {% endif %}
+    {% if book.date_finished %}
+    <p class="book-date-finished"> finished: {{ book.date_finished }}<p>
+    {% endif %}
+    {% if book.rating %}
+    <p class="book-rating">rating: {{ book.rating }}</p>
+    {% endif %}
+    {% if book.notes %}
+    {{ book.notes }}
+    {% endif %}
+    </div>
+</article>
+{% endblock content %}

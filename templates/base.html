@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Pageturners{% endblock title %}</title>
+        <link href="css/style.css" rel="stylesheet">
+    </head>
+    <body>
+        {% block header %}
+        <header>
+            {% block home_link %}
+            <a href="{% url "MyBookshelf" %}">Pageturners</a>
+            {% endblock home_link %}
+            {% block navigation %}
+            <nav>
+                <ul>
+                    <li><a href="{% url "BrowseBookshelves" %}">browse bookshelves</a></li>
+                    <li><a href="">settings</a></li>
+              </ul>
+            </nav>
+            {% endblock navigation %}
+        </header> 
+        {% endblock header %}
+
+        {% block content %}
+        There is gonna be something cool here soon!
+        {% endblock content %}
+
+        {% block footer %}
+        <footer>
+            <p>&copy;{% now "Y" %}</p>
+            <ul>
+                <li><a href="mailto:sarikovr780@gmail.com">Email me</a></li>
+                <!-- <p>Message me:</p> 
+                <ul>
+                    
+                </ul>
+                -->
+            </ul>
+        </footer>
+        {% endblock footer %}
+    </body>
+</html>

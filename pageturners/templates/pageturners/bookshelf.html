@@ -1,9 +1,66 @@
-<ul>
-  {% for book in books %}
-    <li>
-      {{ book.title }}
-    </li>
-  {% empty %}
-    <li>Записей пока нет.</li>
-  {% endfor %}
-</ul>
+{% extends "base.html" %}
+
+
+{% block title %}My bookshelf{% endblock title %}
+
+{% block content %}
+<div class="board">
+{% for category in categories %}
+    <h3 class="column-header">{{ category }}</h3>
+    <ul>
+      {% for book in category.books.all %}
+        <li>
+        <article class="book-card">
+            <div class="book-details">
+            <h4 class="book-title">{{ book.title }}</h4>
+            <p class="book-author">{{ book.author }}</p>
+            {% if book.date_published %}
+                <p class="book-date-published">published: {{ book.date_published }}</p>
+            {% endif %}
+            <p class="book-description">{{ book.description }}</p>
+            {% if book.file %}
+                <a class="book-file" href="{{ book.file.url }}" download>file</a>
+            {% else %}
+                <p class="no-file">No file</p>
+            {% endif %}
+            {% if book.cover_image %}
+            <img src="{{ book.cover_image.url }}" alt="{{ book.title }}">
+            {% else %}
+            <div class="no-cover">No cover</div>
+            {% endif %}
+            <p class="book-date-added">added: {{ book.date_added }}</p>
+            {% if book.date_started %}
+            <p class="book-date-started"> started: {{ book.date_started }} </p>
+            {% endif %}
+            {% if book.date_finished %}
+            <p class="book-date-finished"> finished: {{ book.date_finished }}<p>
+            {% endif %}
+            {% if book.rating %}
+            <p class="book-rating">rating: {{ book.rating }}</p>
+            {% endif %}
+            {% if book.notes %}
+            {{ book.notes }}
+            {% endif %}
+            </div>
+        </article>
+        </li>
+        {% empty %}
+            <li>No books</li>
+        {% endfor %}
+        {% if can_edit %}
+        <ul class="add-book-methods">
+            <a href="{% url "AddBook" "file" %}">upload file</a>
+            <a href="{% url "AddBook" "manually" %}">manually</a>
+        </ul>
+        {% endif %}
+    </ul>
+{% endfor %}
+{% if can_edit %}
+<form method="post" class="add-category-form">
+{% csrf_token %}
+    <input type="text" name="category_name" placeholder="Category name" required class="add-category-input">
+    <button type="submit" class="add-category-submit-btn" aria-lable="Add">+</button>
+</form>
+{% endif %}
+</div>
+{% endblock content %}
