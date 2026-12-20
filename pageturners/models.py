@@ -40,6 +40,7 @@ class Category(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
-        related_name="user",
-        related_query_name="user",
+        related_name="category",
+        related_query_name="categories",
+        unique=True,
     )
