@@ -192,3 +192,46 @@ Here your template has *form* variable. use it inside <form method="post"> with
 ### Password reset
 Using all this default regitsration logic you need to know the names of the
 templates to create and then just insert the form. Nothing hard
+
+### Customization of UserCreationForm
+I needed to have an email when signing up, so I customized default
+UserCreationForm. For that you need to subclass it initialize email field
+and add fields to display in Meta subclass. For retaining defaults you also
+need to subclass UserChangeForm.Meta by your Meta subclass. And inside Meta
+initialize model = YourUserModel:
+
+```python
+from django.contrib.auth.forms import UserChangeForm, UserCreationForm
+from django.contrib.auth import get_user_model
+from django import forms
+
+class CustomUserCreationForm(UserCreationForm):
+    email = forms.EmailField(required=True)
+
+    class Meta(UserChangeForm.Meta):
+        model = get_user_model()
+        fields = ("username", "email")
+```
+
+To change help_text of fields of inherited model change __init__:
+```python
+class CustomForm(SomeForm):
+...
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["password1"].help_text = None
+        self.fields["password2"].help_text = None
+        self.fields["username"].help_text = None
+```
+
+### How to reference User model?
+In models.py: settings.AUTH_USER_MODEL
+In views, forms, tests, etc.: get_user_model()
+
+
+# 21.12.2026
+- [ ] Logged in logic
+- [ ] logged out logic
+- [ ] log out logic
+- [ ] addbook needs to know category where book is being added
+- [ ] add user_id to the CategoryForm silently
