@@ -75,12 +75,12 @@ to the settings.AUTH_USER_MODEL.
 
 # 18.12.2026
 - [x] Create basic working views that capture variable parts of the link
-- [ ] Render all the data as text
+- [x] Render all the data as text
 - [x] Add auth views(login, logout, passwordreset)
 
 --------
 Additional:
-- [ ] add context or something that user who is accessing someone else's book
+- [x] add context or something that user who is accessing someone else's book
 or bookshelf cannot edit them.
 - [ ] Include user field to the added book dinamically
 
@@ -152,19 +152,43 @@ I'll be able to style them. I also have tests not ready. Well, there is no
 functionallity to test yet. I've only implemented working urls.
 
 TO-DO:
-- [ ] Basic html structure for BASE page
-- [ ] Basic html structure on top of BASE page for every other page
-    - [ ] login
-    - [ ] signup
-    - [ ] MyBookshelfView
-    - [ ] MyBook
-    - [ ] BrowseBookshelves
-    - [ ] UserBookshelf
-    - [ ] UserBook
-    - [ ] passwordchange
-    - [ ] password_change_done
-    - [ ] password_reset
-    - [ ] password_reset_done
-    - [ ] reset/done
-    - [ ] add book
+- [x] Basic html structure for BASE page
+- [x] Basic html structure on top of BASE page for every other page
+    - [x] login
+    - [x] signup
+            Create a better substitute for UserCreationForm
+    - [x] MyBookshelfView
+    - [x] MyBook
+    - [x] BrowseBookshelves
+    - [x] UserBookshelf
+    - [x] UserBook
+        Right now it is the same as MyBook cause there is no EditBook view
+    - [x] passwordchange
+    - [x] password_change_done
+    - [x] password_reset
+    - [x] password_reset_done
+    - [x] reset/done
+    - [x] add book
+        Right now both methods lead to the same experience.
     
+-------------------------
+- [ ] constraint that book must have a category of the user that book belongs to
+- [ ] MyBook view should be an UpdateView
+- [x] MyBookshelfView dinamic url to AddBookView
+
+### BASE page (base.html) is pretty simple. Basic html structure with blocks 'title',
+'header', 'home_link', 'navigation', 'content' and 'footer'.
+
+Other templates mainly extend the base's content.
+
+Create variables using {% with var=something %} /use it\  {% endwith %}
+
+For images and files use src/href="{{ obj.file.url }}"
+
+### Password change
+Here your template has *form* variable. use it inside <form method="post"> with
+<button type="submit">. On success it'll route you to the password_change_done
+
+### Password reset
+Using all this default regitsration logic you need to know the names of the
+templates to create and then just insert the form. Nothing hard
