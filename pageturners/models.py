@@ -44,6 +44,15 @@ class Category(models.Model):
         related_query_name="categories",
     )
 
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "name"],
+                name="unique_category_per_user",
+                violation_error_message="You already have category with this name",
+            ),
+        ]
+
 
 class UserSettings(models.Model):
     class Theme(models.TextChoices):
