@@ -1,20 +1,24 @@
 from django.shortcuts import get_object_or_404, render
 from django.http import HttpResponse, request
+from django.urls import reverse, reverse_lazy
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
 
 from pageturners.forms import CategoryForm, UserSettingsForm
 from .models import Book, Category, UserSettings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic.edit import CreateView, FormMixin, UpdateView
 
 
-class CategoryListView(FormMixin, ListView):
+class CategoryListView(LoginRequiredMixin, FormMixin, ListView):
     # TO-DO: 'editable' context
+
     model = Category
     context_object_name = "categories"
     ordering = ["-name"]
     form_class = CategoryForm
+    success_url = reverse_lazy("MyBookshelf")
     template_name = "pageturners/bookshelf.html"
 
     def get_queryset(self):
@@ -34,6 +38,11 @@ class CategoryListView(FormMixin, ListView):
 
         return context
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["instance"] = Category(user=self.request.user)
+        return kwargs
+
     def post(self, request, *args, **kwargs):
         self.object_list = self.get_queryset()
 
@@ -47,7 +56,7 @@ class CategoryListView(FormMixin, ListView):
         return super().form_valid(form)
 
 
-class BookDetailView(DetailView):
+class BookDetailView(LoginRequiredMixin, DetailView):
     # TO-DO: 'editable' context
     model = Book
     context_object_name = "book"
@@ -65,7 +74,7 @@ class BookDetailView(DetailView):
         return queryset
 
 
-class BookCreateView(CreateView):
+class BookCreateView(LoginRequiredMixin, CreateView):
     model = Book
     fields = [
         "title",
@@ -83,7 +92,7 @@ class BookCreateView(CreateView):
     # TO-DO: user of the added book is dinamically included
 
 
-class UserListView(ListView):
+class UserListView(LoginRequiredMixin, ListView):
     model = get_user_model()
     template_name = "pageturners/browse_bookshelves.html"
     context_object_name = "users"
