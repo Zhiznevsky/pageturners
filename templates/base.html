@@ -15,11 +15,21 @@
             {% block navigation %}
             <nav>
                 <ul>
+                    {% if user.is_authenticated %}
                     <li><a href="{% url "BrowseBookshelves" %}">browse bookshelves</a></li>
+                    {% endif %}
                     <li><a href="{% url "Settings" %}">settings</a></li>
               </ul>
             </nav>
             {% endblock navigation %}
+            {% block logout_button %}
+            {% if user.is_authenticated %}
+            <form action="{% url "logout" %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
+            {% endif %}
+            {% endblock logout_button %}
         </header> 
         {% endblock header %}
 
