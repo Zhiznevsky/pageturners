@@ -280,3 +280,20 @@ class CategoryForm(ModelForm):
 ```
 
 #### Right approach
+Using the clean() method of the form. Well. The wrong approach won though...
+Using the clean() method you run validate_constraints inside it, but in 
+_post_clean() it runs again, so you duplicate the check. Not always, like with
+my simple model with only the unique constraint. But I will add name constraint
+so that names of categories are case-insensitive and with that there will be 
+double check.
+
+Why? Well, when the field is not on the form, it is excluded from the constraints
+check by the form, so you need to manually check constraints assosiated with this field and to do that
+you manually type out the check, which you might need to change in the future
+(with the new constraint: double work) or call validate_constraints which will
+be also called inside _post_clean: double work. So the best approach is by
+hiding the user field, but leaving it in the form, and populating it in the
+view with the current user. It is safe, cause the current user is attached, not
+the one you input in the form(which can be done through dev tools) and this
+form is shown only on your page. The only caveat is that you can see your user_id
+and can get info on how many users are there. But it is fixable with random ids.
