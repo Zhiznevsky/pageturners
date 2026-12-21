@@ -49,8 +49,8 @@
         {% endfor %}
         {% if can_edit %}
         <ul class="add-book-methods">
-            <a href="{% url "AddBook" "file" %}">upload file</a>
-            <a href="{% url "AddBook" "manually" %}">manually</a>
+            <a href="{% url "AddBook" "file" %}?category={{ category }}">upload file</a>
+            <a href="{% url "AddBook" "manually" %}?category={{ category }}">manually</a>
         </ul>
         {% endif %}
     </ul>
