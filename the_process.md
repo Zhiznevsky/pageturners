@@ -230,8 +230,53 @@ In views, forms, tests, etc.: get_user_model()
 
 
 # 21.12.2026
-- [ ] Logged in logic
-- [ ] logged out logic
-- [ ] log out logic
-- [ ] addbook needs to know category where book is being added
-- [ ] add user_id to the CategoryForm silently
+- [ ] Logged out logic
+    - [ ] login
+    - [ ] signup
+            Create a better substitute for UserCreationForm
+    - [x] MyBookshelfView
+    - [x] MyBook
+    - [x] BrowseBookshelves
+    - [x] UserBookshelf
+    - [x] UserBook
+    - [x] passwordchange
+    - [x] password_change_done
+    - [x] password_reset
+    - [x] password_reset_done
+    - [x] reset/done
+    - [x] add book
+- [x] logged in logic
+- [x] log out logic
+- [x] addbook needs to know category where book is being added
+- [x] add user_id to the CategoryForm silently
+--------------------------------------------
+- [ ] settings through the session
+- [ ] settings do not expire with the login info
+- [ ] 404 page with the link home
+- [ ] add_book with non-existing category
+
+### LoginRequiredMixin
+Must be first in inheritance. Set settings.LOGIN_URL or self.login_url per view.
+Leave the default ("next") or set settings.REDIRECT_FIELD_NAME or
+self.redirect_filed_name per view. Set self.permission_denied_message with 
+self.raise_exception for the view to raise exception with that message when
+permission to that view is denied.
+
+
+### Silently add user to the CategoryForm
+#### Wrong approach
+inside CategoryForm: fields = ("user", "name",) but hide the user field with
+HiddenInput widget and disable it.
+```python
+class CategoryForm(ModelForm):
+    class Meta
+        model = Form
+        fields = ("user", "name",)
+        widgets={"user"=forms.HiddenInput(),}
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["user"].disabled = True
+```
+
+#### Right approach
